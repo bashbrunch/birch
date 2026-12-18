@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="logo.png" alt="Logo" width="200" height="200">
+  <img src="https://bashbrunch.attaditya.space/birch/logo.png" alt="Logo" width="200" height="200">
   
   # BIRCH
   _Bash Indent Reader Creating HTML_
@@ -15,7 +15,7 @@ This is BIRCH! A Single Page Application Library that creates HTML from a readab
 
 ```bash
 # install with
-curl -fsSL https://bashbrunch.attaditya.space/birch/install.sh | bash
+curl -fsSL https://bashbrunch.attaditya.space/birch/install | bash
 
 # and to use it, just run
 birch
