@@ -1,0 +1,21 @@
+div
+  h2
+    #Using BIRCH
+
+  p
+    #Compiling always targets the `root.rif` file in the `components/` directory.
+
+  pre
+    code
+      !br
+        #sh-3.2$ birch
+
+      !br
+        #Build ready at: build/
+
+      !br
+        #&nbsp;
+
+      !br
+        #>>>
+

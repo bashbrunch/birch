@@ -1,0 +1,249 @@
+div
+  @style=display: flex; flex-direction: column; gap: 2rem;
+  h2
+    #Example
+
+  div
+    @style=display: flex; flex-direction: column; gap: 1rem;
+    h3
+      #Directory Structure
+
+    pre
+      code
+        !br
+          #.
+
+        !br
+          #├── birch.sh
+
+        !br
+          #├── components/
+
+        !br
+          #│   ├── root.rif
+
+        !br
+          #│   └── card.rif
+
+        !br
+          #└── static/
+
+        !br
+          #    ├── image1.png
+
+        !br
+          #    └── image2.png
+
+  div
+    @style=display: flex; flex-direction: column; gap: 1rem;
+    h3
+      #Code Files
+
+    ul
+      @style=display: flex; flex-direction: column; gap: 1rem;
+      li
+        span
+          @class=inline-code
+          #root.rif
+
+        pre
+          code
+            !br
+              #html
+
+            !br
+              #  head
+
+            !br
+              #    title
+
+            !br
+              #      #My BIRCH App
+
+            !br
+              #  body
+
+            !br
+              #    h1
+
+            !br
+              #      @class=header
+
+            !br
+              #      #Welcome to My BIRCH App
+
+            !br
+              #    main
+
+            !br
+              #      .card
+
+            !br
+              #        *title=Card 1
+
+            !br
+              #        *image=image1.png
+
+            !br
+              #      .card
+
+            !br
+              #        *title=Card 2
+
+            !br
+              #        *image=image2.png
+
+            !br
+              #      .card
+
+            !br
+              #        *title=Card 3
+
+            !br
+              #        *image=image3.png
+
+      li
+        span
+          @class=inline-code
+          #card.rif
+
+        pre
+          code
+            !br
+              #pre
+
+            !br
+              #  code
+
+            !br
+              #div
+
+            !br
+              #  @class=card
+
+            !br
+              #  h2
+
+            !br
+              #    *title
+
+            !br
+              #  img
+
+            !br
+              #    @src=*image
+
+  div
+    @style=display: flex; flex-direction: column; gap: 1rem;
+    h3
+      #Output HTML
+
+    pre
+      code
+        !br
+          #.
+
+        !br
+          #├── birch.sh
+
+        !br
+          #├── components/
+
+        !br
+          #│   ├── root.rif
+
+        !br
+          #│   └── card.rif
+
+        !br
+          #├── static/
+
+        !br
+          #│   ├── image1.png
+
+        !br
+          #│   └── image2.png
+
+        !br
+          #└── build/
+
+        !br
+          #    ├── index.html
+
+        !br
+          #    ├── image1.png
+
+        !br
+          #    └── image2.png
+
+    blockquote
+      #Output HTML will not be formatted, but will be valid 1-line HTML.
+
+    pre
+      code
+        !br
+          #&lt;html&gt;
+
+        !br
+          #  &lt;head&gt;
+
+        !br
+          #    &lt;title&gt;My BIRCH App&lt;/title&gt;
+
+        !br
+          #  &lt;/head&gt;
+
+        !br
+          #  &lt;body&gt;
+
+        !br
+          #    &lt;h1 class="header"&gt;Welcome to My BIRCH App&lt;/h1&gt;
+
+        !br
+          #    &lt;main&gt;
+
+        !br
+          #      &lt;div class="card"&gt;
+
+        !br
+          #        &lt;h2&gt;Card 1&lt;/h2&gt;
+
+        !br
+          #        &lt;img src="image1.png" /&gt;
+
+        !br
+          #      &lt;/div&gt;
+
+        !br
+          #      &lt;div class="card"&gt;
+
+        !br
+          #        &lt;h2&gt;Card 2&lt;/h2&gt;
+
+        !br
+          #        &lt;img src="image2.png" /&gt;
+
+        !br
+          #      &lt;/div&gt;
+
+        !br
+          #      &lt;div class="card"&gt;
+
+        !br
+          #        &lt;h2&gt;Card 3&lt;/h2&gt;
+
+        !br
+          #        &lt;img src="image3.png" /&gt;
+
+        !br
+          #      &lt;/div&gt;
+
+        !br
+          #    &lt;/main&gt;
+
+        !br
+          #  &lt;/body&gt;
+
+        !br
+          #&lt;/html&gt;
+

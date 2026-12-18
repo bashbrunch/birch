@@ -24,12 +24,16 @@ find . -type f \
   | grep -v '^logo.png' \
   | grep -v '^meta/.*' \
   | grep -v '^install/.*' \
+  | grep -v '^ci/.*' \
+  | grep -v '^web/.*' \
   >> files.txt
 
 find . -type d \
   | sed 's|^\./||' \
   | grep -v '^\.git' \
   | grep -v '^install.*' \
+  | grep -v '^ci.*' \
+  | grep -v '^web.*' \
   | grep -v '^\.$*' \
   >> dirs.txt
 
@@ -37,6 +41,12 @@ mkdir meta
 
 mv files.txt meta/files.txt
 mv dirs.txt meta/dirs.txt
+
+export BIRCH_ROOT="$PWD"
+(cd web && bash ../birch.sh)
+
+mv web/build/* ./
+rm -rf web
 
 git config user.name "Attachment Aditya"
 git config user.email "attachment.aditya@gmail.com"

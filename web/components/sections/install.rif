@@ -1,0 +1,9 @@
+div
+  @id=install
+  h2
+    #Get BIRCH
+
+  pre
+    code
+      #curl -fsSL https://bashbrunch.attaditya.space/birch/install | bash
+

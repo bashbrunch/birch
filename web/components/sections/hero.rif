@@ -1,0 +1,20 @@
+div
+  div
+    @class=center
+    !img
+      @src=https://bashbrunch.attaditya.space/birch/logo.png
+      @alt=Logo
+      @width=200
+      @height=200
+      @style=filter: drop-shadow(0 0 0.75rem hsl(from var(--color-shade) h s l / 0.25));
+
+    h1
+      #BIRCH
+
+    p
+      em
+        #Bash Indent Reader Creating HTML
+
+  p
+    # A Single Page Application Library that creates HTML from a readable indented format. Created with pure Bash, you don't need any other dependencies to use it.
+

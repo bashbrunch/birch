@@ -1,0 +1,309 @@
+div
+  h2
+    #RIF (Readable Indented Format) Files
+
+  p
+    #RIF Files contain the fabric of your UI layouts. These file contain the structure as tree-like indented format.
+
+  p
+    #Indentation is done using 2 spaces. Each line represents a node in the tree, and the indentation represents the depth of that node.
+
+  p
+    #You can use the following syntax to create nodes:
+
+  ul
+    li
+      span
+        @class=inline-code
+        #tagname
+
+      ul
+        li
+          #Creates a node with the given tag name.
+
+        li
+          span
+            #Example:
+
+          ul
+            li
+              span
+                @class=inline-code
+                #h1
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;h1&gt;&lt;/h1&gt;
+
+            li
+              span
+                @class=inline-code
+                #div
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;div&gt;&lt;/div&gt;
+
+            li
+              span
+                @class=inline-code
+                #span
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;span&gt;&lt;/span&gt;
+
+    li
+      span
+        @class=inline-code
+        #!tagname
+
+      ul
+        li
+          #Creates a node with the given tag name, but self-closing.
+
+        li
+          span
+            #Example:
+
+          ul
+            li
+              span
+                @class=inline-code
+                #!img
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;img /&gt;
+
+            li
+              span
+                @class=inline-code
+                #!br
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;br /&gt;
+
+            li
+              span
+                @class=inline-code
+                #!input
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;input /&gt;
+
+    li
+      span
+        @class=inline-code
+        #@prop=value
+
+      ul
+        li
+          #Adds a property to the last created node.
+
+        li
+          span
+            #Example:
+
+          ul
+            li
+              span
+                @class=inline-code
+                #@class=container
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;div class="container"&gt;&lt;/div&gt;
+
+            li
+              span
+                @class=inline-code
+                #@id=main
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;div id="main"&gt;&lt;/div&gt;
+
+            li
+              span
+                @class=inline-code
+                #@src=image.png
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;img src="image.png" /&gt;
+
+    li
+      span
+        @class=inline-code
+        ##text
+
+      ul
+        li
+          #Adds text content to the last created node.
+
+        li
+          #Each component supports only one text content.
+
+        li
+          span
+            #Example:
+
+          ul
+            li
+              span
+                @class=inline-code
+                ##Hello World
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;div&gt;Hello World&lt;/div&gt;
+
+    li
+      span
+        @class=inline-code
+        #.componentname
+
+      ul
+        li
+          #Includes a component from the components directory.
+
+        li
+          span
+            #Example:
+
+          ul
+            li
+              span
+                @class=inline-code
+                #.header
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;div class="header"&gt;&lt;/div&gt;
+
+              span
+                # (if&nbsp;
+
+              span
+                @class=inline-code
+                #components/header.rif
+
+              span
+                # exists)
+
+            li
+              span
+                @class=inline-code
+                #.pages.home
+
+              span
+                # -&gt;&nbsp;
+
+              span
+                @class=inline-code
+                #&lt;div class="home"&gt;&lt;/div&gt;
+
+              span
+                # (if&nbsp;
+
+              span
+                @class=inline-code
+                #components/pages/home.rif
+
+              span
+                # exists)
+
+    li
+      span
+        @class=inline-code
+        #*sub=value
+
+      ul
+        li
+          #Substitutes a value in the included component.
+
+        li
+          span
+            #Example:
+
+          ul
+            li
+              span
+                @class=inline-code
+                #*title=Hello World
+
+              span
+                # -&gt; Replaces&nbsp;
+
+              span
+                @class=inline-code
+                #*title
+
+              span
+                # in the included component with&nbsp;
+
+              span
+                @class=inline-code
+                #Hello World
+
+              span
+                #.
+
+            li
+              span
+                @class=inline-code
+                #*image=image.png
+
+              span
+                # -&gt; Replaces&nbsp;
+
+              span
+                @class=inline-code
+                #*image
+
+              span
+                # in the included component with&nbsp;
+
+              span
+                @class=inline-code
+                #image.png
+
+              span
+                #.
+

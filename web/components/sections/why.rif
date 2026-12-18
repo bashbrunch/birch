@@ -1,0 +1,27 @@
+div
+  h2
+    #Why BIRCH?
+
+  div
+    h3
+      #Designed for Anywhere
+
+    p
+      #BIRCH is made purely in Bash and runs in any terminal with bash 3.2+ present. That makes it compatible with almost 99% of all Unix-like systems.
+
+    p
+      #Windows user? Bash is available for Windows as well, once set up, BIRCH can come there too!
+
+  div
+    h3
+      #Just meets expectations
+
+    p
+      #BIRCH is unfortunately not a full-fledged HTML generator, nor a Server-Side Rendering engine. It is a simple tool that allows you to write components and stitch them together to create a single-page application.
+
+    p
+      #You still need JS, CSS and static files to make your application work. BIRCH is just a tool to help you create HTML, but from chunks.
+
+    blockquote
+      #NOTE: With possible development of BIRCH, there might be more features added to include Styles and Functionalities.
+
