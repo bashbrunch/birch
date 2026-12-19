@@ -26,13 +26,33 @@ build_file() {
 
   local indent_level=-2
   local generated=""
-  local stack=""
-  local singulars=""
-  
+
   local indnt_ct
   local tag_name
   local tag_type
   local line_data
+
+  local stack=()
+
+  stack_push() {
+    stack+=("$1")
+  }
+
+  stack_poll() {
+    unset 'stack[$((${#stack[@]} - 1))]'
+  }
+
+  stack_peek() {
+    local index=$((${#stack[@]} - 1))
+    [[ $index -lt 0 ]] && return
+    printf "%b" "${stack[$index]}"
+  }
+
+  stack_prop() {
+    local index=$((${#stack[@]} - 1))
+    [[ $index -lt 0 ]] && return
+    stack[$index]+=" $1"
+  }
 
   while IFS= read -r line; do
     if [[ -z "$line" ]]; then
@@ -44,10 +64,6 @@ build_file() {
     indnt_ct=$(get_line 1 "$line_data")
     tag_name=$(get_line 2 "$line_data")
     tag_type=$(get_line 3 "$line_data")
-
-    if [[ $tag_type == "singular" ]]; then
-      singulars=$(stack_push "$singulars" "$tag_name")
-    fi
     
     if [[ $tag_type == "prop" ]]; then
       stack=$(stack_prop "$stack" "$tag_name")

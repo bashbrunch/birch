@@ -2,9 +2,9 @@ substitute_value() {
   local data=$1
   local substitution=$2
 
-  local key=$(printf "%s" "$substitution" | grep -o '^[^ ]*' | head -n 1)
-  local val=$(printf "%s" "$substitution" | grep -o ' .*$' | tail -c +2)
+  local key="${substitution%% *}"
+  local val="${substitution#* }"
 
-  printf "%s" "$data" | sed "s/\*$key/$val/g"
+  printf "%s" "${data//\*$key/$val}"
 }
 
