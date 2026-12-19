@@ -1,10 +1,10 @@
 get_line() {
   local data="$2"
-  local line_no="$1"
+  local line_no=$1
 
-  for ((i=0; i<line_no; i++)); do
-    [[ "$data" == *$'\n'* ]] || return 1
+  while [[ $line_no -gt 1 ]]; do
     data="${data#*$'\n'}"
+    line_no=$((line_no - 1))
   done
 
   printf '%b' "${data%%$'\n'*}"

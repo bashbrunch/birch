@@ -9,6 +9,6 @@ get_component_name() {
 
 get_component_path() {
   local component_name="$1"
-  printf "%b" "${component_name//./\/}"
+  printf "%b" "${component_name//.//}"
 }
 
