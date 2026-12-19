@@ -15,17 +15,6 @@ stack_prop() {
   printf "%s %s\n%s" "$first_line" "$pushed_prop" "$rest_lines"
 }
 
-stack_find() {
-  local stack_data="$1"
-  local search_data="$2"
-
-  printf "%s" "$stack_data" \
-    | grep -o "^$search_data$" \
-    | head -n 1 \
-    | wc -l \
-    | xargs
-}
-
 stack_peek() {
   local stack_data="$1"
   local last_item=$(printf "%s" "$stack_data" | head -n 1)

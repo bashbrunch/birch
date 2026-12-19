@@ -84,14 +84,11 @@ build_file() {
 
     if [[ $indnt_ct -le $indent_level ]]; then
       peeked_tag=$(stack_peek "$stack")
+      tag_first_word=$(first_word "$peeked_tag")
       stack=$(stack_poll "$stack")
       generated+=$(get_starting_tag "$peeked_tag")
-      is_singular=$(stack_find \
-        "$singulars" \
-        "$(first_word "$peeked_tag")"
-      )
-      
-      if [[ $is_singular -eq 0 ]]; then
+
+      if is_singular "$tag_first_word"; then
         generated+=$(get_closing_tag "$peeked_tag")
       fi
 
