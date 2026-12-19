@@ -1,21 +1,21 @@
 get_line() {
-  line_no=$1
-  data=$2
+  local data="$2"
+  local line_no="$1"
 
-  printf "%b" "$data" \
-    | head -n $line_no \
-    | tail -n 1
+  for ((i=0; i<line_no; i++)); do
+    [[ "$data" == *$'\n'* ]] || return 1
+    data="${data#*$'\n'}"
+  done
+
+  printf '%b' "${data%%$'\n'*}"
 }
 
 first_word() {
-  local line="$1"
-
-  printf "%b" "$line" \
-    | grep -o '^[^ ]*'
+  printf "%b" "${1%% *}"
 }
 
 ltrim() {
-  local line=$(cat)
-  printf "%b" "$line" | grep -o '[^ ].*$'
+  local line=$1
+  printf "%s" "${line#"${line%%[! ]*}"}"
 }
 

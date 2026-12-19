@@ -1,15 +1,8 @@
 is_singular() {
-  local tag="$1"
-  printf "%s" "$tag" \
-    | grep -o '^!.*$'\
-    | head -n 1 \
-    | wc -l\
-    | xargs
+  [[ "${1:0:1}" == "@" ]]
 }
 
 get_singular_name() {
-  local tag="$1"
-  printf "%s" "$tag" \
-    | tail -c +2 
+  printf "%b" "${1:1}"
 }
 

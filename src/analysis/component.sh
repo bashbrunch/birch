@@ -1,21 +1,14 @@
 is_component() {
-  local tag="$1"
-  printf "%s" "$tag" \
-    | grep -o '^\..*$'\
-    | head -n 1 \
-    | wc -l \
-    | xargs
+  [[ "${1:0:1}" == "." ]]
 }
 
 get_component_name() {
   local tag="$1"
-  printf "%s" "$tag" \
-    | tail -c +2 
+  printf "%b" "${tag:1}"
 }
 
 get_component_path() {
   local component_name="$1"
-  printf "%s" "$component_name" \
-    | sed 's/\./\//g'
+  printf "%b" "${component_name//./\/}"
 }
 
