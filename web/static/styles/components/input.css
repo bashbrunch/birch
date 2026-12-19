@@ -9,7 +9,7 @@
   border: none;
   padding: 0.5rem 0.75rem;
   border-radius: calc(4 * var(--depth));
-  cursor: text !important;
+  cursor: text important;
   outline: none;
   line-height: 0.9;
   font-size: 0.75rem;
@@ -31,6 +31,6 @@
 
 .input:disabled {
   opacity: 0.5;
-  cursor: not-allowed !important;
+  cursor: not-allowed important;
 }
 

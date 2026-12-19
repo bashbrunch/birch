@@ -1,7 +1,7 @@
 div
   div
     @class=center
-    !img
+    img
       @src=https://bashbrunch.attaditya.space/birch/logo.png
       @alt=Logo
       @width=200

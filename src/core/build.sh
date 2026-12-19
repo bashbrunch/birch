@@ -9,7 +9,7 @@ build_path() {
 
 generate_component() {
   local parent_path="$1"
-  local component_name="$2"
+  local component_name="${2:1}"
 
   build_file \
     "$parent_path" \
@@ -110,14 +110,11 @@ build_file() {
   done < "$target_path"
 
   peeked_tag=$(stack_peek "$stack")
+  tag_first_word=$(first_word "$peeked_tag")
   stack=$(stack_poll "$stack")
   generated+=$(get_starting_tag "$peeked_tag")
-  is_singular=$(stack_find \
-    "$singulars" \
-    "$(first_word "$peeked_tag")"
-  )
-  
-  if [[ $is_singular -eq 0 ]]; then
+
+  if is_singular "$tag_first_word"; then
     generated+=$(get_closing_tag "$peeked_tag")
   fi
 

@@ -62,12 +62,12 @@ You can use the following syntax to create nodes:
     - `h1` -> `<h1></h1>`
     - `div` -> `<div></div>`
     - `span` -> `<span></span>`
-- `!tagname`
+- `!tagname` _(deprecated: void tags now automatically self-close)_
   - Creates a node with the given tag name, but self-closing.
   - Example:
-    - `!img` -> `<img />`
-    - `!br` -> `<br />`
-    - `!input` -> `<input />`
+    - `!img` -> `<img>`
+    - `!br` -> `<br>`
+    - `!input` -> `<input>`
 - `@prop=value`
   - Adds a property to the last created node.
   - Example:

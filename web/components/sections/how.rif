@@ -7,15 +7,15 @@ div
 
   pre
     code
-      !br
+      br
         #sh-3.2$ birch
 
-      !br
+      br
         #Build ready at: build/
 
-      !br
+      br
         #&nbsp;
 
-      !br
+      br
         #>>>
 

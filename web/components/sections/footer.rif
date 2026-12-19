@@ -3,7 +3,7 @@ footer
     @style=display: flex; flex-direction: column; gap: 2rem;
     div
       @class=center
-      !img
+      img
         @src=https://bashbrunch.attaditya.space/birch/logo.png
         @alt=Logo
         @width=200
@@ -26,7 +26,7 @@ footer
 
         div
           @class=logo
-          !img
+          img
             @src=https://bashbrunch.attaditya.space/logo.png
             @alt=BashBrunch Logo
             @class=logo

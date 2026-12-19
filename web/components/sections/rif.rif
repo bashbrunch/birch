@@ -64,8 +64,11 @@ div
 
     li
       span
-        @class=inline-code
-        #!tagname
+        span
+          @class=inline-code
+          #!tagname
+        em
+          # (deprecated: void tags now automatically self-close)
 
       ul
         li

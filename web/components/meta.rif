@@ -2,71 +2,71 @@ head
   title
     #BIRCH by BashBrunch
 
-  !meta
+  meta
     @charset=UTF-8
 
-  !meta
+  meta
     @name=viewport
     @content=width=device-width, initial-scale=1.0
 
-  !meta
+  meta
     @name=description
     @content=BIRCH is a lightweight DOM (HTML) Preprocessor, made in Bash!
 
-  !meta
+  meta
     @property=og:url
     @content=https://bashbrunch.attaditya.space/birch/
 
-  !meta
+  meta
     @property=og:type
     @content=website
 
-  !meta
+  meta
     @property=og:title
     @content=BashBrunch
 
-  !meta
+  meta
     @property=og:description
     @content=BIRCH is a lightweight DOM (HTML) Preprocessor, made in Bash!
 
-  !meta
+  meta
     @property=og:image
     @content=https://bashbrunch.attaditya.space/birch/preview.png
 
-  !meta
+  meta
     @name=twitter:card
     @content=summary_large_image
 
-  !meta
+  meta
     @property=twitter:domain
     @content=https://bashbrunch.attaditya.space/birch/
 
-  !meta
+  meta
     @property=twitter:url
     @content=https://bashbrunch.attaditya.space/birch/
 
-  !meta
+  meta
     @name=twitter:title
     @content=BashBrunch
 
-  !meta
+  meta
     @name=twitter:description
     @content=BIRCH is a lightweight DOM (HTML) Preprocessor, made in Bash!
 
-  !meta
+  meta
     @name=twitter:image
     @content=https://bashbrunch.attaditya.space/birch/preview.png
 
-  !link
+  link
     @rel=shortcut icon
     @href=favicon.ico
     @type=image/png
 
-  !link
+  link
     @rel=stylesheet
     @href=styles/base.css
 
-  !link
+  link
     @rel=stylesheet
     @href=https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css
 

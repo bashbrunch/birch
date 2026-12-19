@@ -3,8 +3,7 @@ is_component() {
 }
 
 get_component_name() {
-  local tag="$1"
-  printf "%b" "${tag:1}"
+  printf "%b" "$1"
 }
 
 get_component_path() {
