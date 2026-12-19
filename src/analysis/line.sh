@@ -6,7 +6,7 @@ get_indent_count() {
 get_line_data() {
   local line="$1"
   local indent_count=$(get_indent_count "$line")
-  local tag_name=$(ltrim $line)
+  local tag_name=$(ltrim "$line")
   local tag_type="normal"
 
   if is_component "$tag_name"; then
@@ -34,7 +34,7 @@ get_line_data() {
     tag_type="substitution"
   fi
 
-  printf "%d\n%s\n%s" \
+  printf "%d\n%s\n%s\n" \
     "$indent_count" \
     "$tag_name" \
     "$tag_type"

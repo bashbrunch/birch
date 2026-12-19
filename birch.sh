@@ -14,7 +14,16 @@ cp -r \
   "$current_dir/static/" \
   "$build_path/"
 
+start_time=$(date +%s%N)
+
 build_file \
   "$current_dir" \
   "root" > "$build_path/index.html"
+
+end_time=$(date +%s%N)
+duration=$(( (end_time - start_time) / 1000000 ))
+
+printf "Build complete. "
+printf "Output written to $build_path\n"
+printf "Build time: %d ms\n" "$duration"
 
