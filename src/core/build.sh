@@ -66,7 +66,7 @@ build_file() {
     tag_type=$(get_line 3 "$line_data")
     
     if [[ $tag_type == "prop" ]]; then
-      stack=$(stack_prop "$stack" "$tag_name")
+      stack_prop "$tag_name"
       continue
     fi
 
@@ -76,7 +76,7 @@ build_file() {
     fi
 
     if [[ $indnt_ct -gt $indent_level ]]; then
-      starting_tag=$(stack_peek "$stack")
+      starting_tag=$(stack_peek)
       generated+=$(get_starting_tag "$starting_tag")
     fi
 
@@ -86,22 +86,22 @@ build_file() {
         "$tag_name"
       )
 
-      stack=$(stack_push "$stack" "")
+      stack_push ""
       indent_level=$indnt_ct
       continue
     fi
 
     if [[ $tag_type == "string" ]]; then
       generated+="$tag_name"
-      stack=$(stack_push "$stack" "")
+      stack_push ""
       indent_level=$indnt_ct
       continue
     fi
 
     if [[ $indnt_ct -le $indent_level ]]; then
-      peeked_tag=$(stack_peek "$stack")
+      peeked_tag=$(stack_peek)
       tag_first_word=$(first_word "$peeked_tag")
-      stack=$(stack_poll "$stack")
+      stack_poll
       generated+=$(get_starting_tag "$peeked_tag")
 
       if is_singular "$tag_first_word"; then
@@ -112,20 +112,20 @@ build_file() {
     fi
 
     while [[ $indnt_ct -le $indent_level ]]; do
-      closing_tag=$(stack_peek "$stack")
-      stack=$(stack_poll "$stack")
+      closing_tag=$(stack_peek)
+      stack_poll
       generated+=$(get_closing_tag "$closing_tag")
       indent_level=$((indent_level - 2))
     done
 
-    stack=$(stack_push "$stack" "$tag_name")
+    stack_push "$tag_name"
     indent_level=$indnt_ct
   done < "$target_path"
 
-  peeked_tag=$(stack_peek "$stack")
+  peeked_tag=$(stack_peek)
   tag_first_word=$(first_word "$peeked_tag")
-  stack=$(stack_poll "$stack")
   generated+=$(get_starting_tag "$peeked_tag")
+  stack_poll
 
   if is_singular "$tag_first_word"; then
     generated+=$(get_closing_tag "$peeked_tag")
@@ -133,10 +133,10 @@ build_file() {
 
   indent_level=$((indent_level - 2))
 
-  while [[ -n "$stack" ]]; do
-    closing_tag=$(stack_peek "$stack")
-    stack=$(stack_poll "$stack")
+  while [[ ${#stack[@]} -gt 0 ]]; do
+    closing_tag=$(stack_peek)
     generated+=$(get_closing_tag "$closing_tag")
+    stack_poll
   done
   
   printf "%s\n" "$generated"
