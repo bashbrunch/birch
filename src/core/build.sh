@@ -33,6 +33,7 @@ build_file() {
   local line_data
 
   local stack=()
+  local comp_cache=""
 
   stack_push() {
     stack+=("$1")
@@ -54,6 +55,33 @@ build_file() {
     stack[$index]+=" $1"
   }
 
+  handle_opening() {
+    peeked_tag=$(stack_peek)
+    tag_first_word=$(first_word "$peeked_tag")
+
+    if is_component "$tag_first_word"; then
+      return
+    fi
+
+    generated+=$(get_starting_tag "$peeked_tag")
+  }
+
+  handle_closing() {
+    if [[ -n "$comp_cache" ]]; then
+      generated+=$comp_cache
+      comp_cache=""
+    fi
+
+    peeked_tag=$(stack_peek)
+    tag_first_word=$(first_word "$peeked_tag")
+
+    if is_singular "$tag_first_word"; then
+      return
+    fi
+    
+    generated+=$(get_closing_tag "$peeked_tag")
+  }
+
   while IFS= read -r line; do
     if [[ -z "$line" ]]; then
       continue
@@ -71,7 +99,7 @@ build_file() {
     fi
 
     if [[ $tag_type == "substitution" ]]; then
-      generated=$(substitute_value "$generated" "$tag_name")
+      comp_cache=$(substitute_value "$comp_cache" "$tag_name")
       continue
     fi
 
@@ -81,40 +109,35 @@ build_file() {
     fi
 
     if [[ $tag_type == "component" ]]; then
-      generated+=$(generate_component \
+      comp_cache=$(generate_component \
         "$parent_path" \
         "$tag_name"
       )
 
       stack_push ""
       indent_level=$indnt_ct
-      continue
     fi
 
     if [[ $tag_type == "string" ]]; then
       generated+="$tag_name"
-      stack_push ""
       indent_level=$indnt_ct
+
+      stack_push ""
       continue
     fi
 
     if [[ $indnt_ct -le $indent_level ]]; then
-      peeked_tag=$(stack_peek)
-      tag_first_word=$(first_word "$peeked_tag")
+      handle_opening
+      handle_closing
+
       stack_poll
-      generated+=$(get_starting_tag "$peeked_tag")
-
-      if is_singular "$tag_first_word"; then
-        generated+=$(get_closing_tag "$peeked_tag")
-      fi
-
       indent_level=$((indent_level - 2))
     fi
 
     while [[ $indnt_ct -le $indent_level ]]; do
-      closing_tag=$(stack_peek)
+      handle_closing
+
       stack_poll
-      generated+=$(get_closing_tag "$closing_tag")
       indent_level=$((indent_level - 2))
     done
 
@@ -122,20 +145,13 @@ build_file() {
     indent_level=$indnt_ct
   done < "$target_path"
 
-  peeked_tag=$(stack_peek)
-  tag_first_word=$(first_word "$peeked_tag")
-  generated+=$(get_starting_tag "$peeked_tag")
+  handle_opening
+  handle_closing
+
   stack_poll
 
-  if is_singular "$tag_first_word"; then
-    generated+=$(get_closing_tag "$peeked_tag")
-  fi
-
-  indent_level=$((indent_level - 2))
-
   while [[ ${#stack[@]} -gt 0 ]]; do
-    closing_tag=$(stack_peek)
-    generated+=$(get_closing_tag "$closing_tag")
+    handle_closing
     stack_poll
   done
   
