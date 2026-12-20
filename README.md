@@ -133,7 +133,7 @@ You can use the following syntax to create nodes:
   div
     @class=card
     h2
-      *title
+      #*title
     img
       @src=*image
   ```

@@ -16,9 +16,7 @@ cp -r \
 
 start_time=$(date +%s%N)
 
-build_file \
-  "$current_dir" \
-  "root" > "$build_path/index.html"
+build_file "$current_dir" > "$build_path/index.html"
 
 end_time=$(date +%s%N)
 duration=$(( (end_time - start_time) / 1000000 ))
