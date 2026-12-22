@@ -11,7 +11,7 @@ rm -rf "$build_path"
 mkdir -p "$build_path"
 
 cp -r \
-  "$current_dir/static/" \
+  "$current_dir/static/." \
   "$build_path/"
 
 start_time=$(date +%s%N)
