@@ -61,8 +61,8 @@ build_component() {
   }
 
   handle_opening() {
-    peeked_tag=$(stack_peek)
-    tag_first_word=$(first_word "$peeked_tag")
+    local peeked_tag=$(stack_peek)
+    local tag_first_word=$(first_word "$peeked_tag")
 
     if is_component "$tag_first_word"; then
       return
@@ -77,14 +77,26 @@ build_component() {
       comp_cache=""
     fi
 
-    peeked_tag=$(stack_peek)
-    tag_first_word=$(first_word "$peeked_tag")
+    local cmp_cache
+    local peeked_tag=$(stack_peek)
+    local tag_first_word=$(first_word "$peeked_tag")
 
     if is_singular "$tag_first_word"; then
       return
     fi
 
     if is_component "$tag_first_word"; then
+      local cmp_cache=$(get_build_cache \
+        "$parent_path" \
+        "$tag_first_word"
+      )
+      
+      cmp_cache=$(substitute_values \
+        "$cmp_cache" \
+        "${peeked_tag#* }"
+      )
+
+      generated+="$cmp_cache"
       return
     fi
     
@@ -108,20 +120,12 @@ build_component() {
     fi
 
     if [[ $tag_type == "substitution" ]]; then
-      comp_cache=$(substitute_value "$comp_cache" "$tag_name")
+      stack_prop "$tag_name"
       continue
     fi
 
     if [[ $indnt_ct -gt $indent_level ]]; then
-      starting_tag=$(stack_peek)
-      generated+=$(get_starting_tag "$starting_tag")
-    fi
-
-    if [[ $tag_type == "component" ]]; then
-      comp_cache=$(get_build_cache "$parent_path" "$tag_name")
-      indent_level=$indnt_ct
-
-      stack_push ""
+      handle_opening
     fi
 
     if [[ $tag_type == "string" ]]; then

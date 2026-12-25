@@ -3,7 +3,6 @@ is_subs() {
 }
 
 get_subs_name() {
-  local subs="${1:1}"
-  printf "%b %b" "${subs%%=*}" "${subs#*=}"
+  printf "%b" "${1:1}"
 }
 
