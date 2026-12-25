@@ -1,10 +1,23 @@
 build_path() {
   local parent_path="$1"
   local component_path="$2"
-
-  printf "%s/components/%s.rif" \
+  local main_path=$(printf \
+    "%s/components/%s.rif" \
     "$parent_path" \
     "$component_path"
+  )
+
+  local alt_path=$(printf \
+    "%s/components/%s/root.rif" \
+    "$parent_path" \
+    "$component_path"
+  )
+
+  if [[ -f "$main_path" ]]; then
+    printf "%s" "$main_path"
+  elif [[ -f "$alt_path" ]]; then
+    printf "%s" "$alt_path"
+  fi
 }
 
 generate_component() {
@@ -23,6 +36,10 @@ build_component() {
     "$parent_path" \
     "$target_file"
   )
+
+  if [[ -z "$target_path" ]]; then
+    return 1
+  fi
 
   local content=$(get_component_cache \
     "$parent_path" \
