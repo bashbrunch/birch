@@ -1,0 +1,5 @@
+src
+src/analysis
+src/lib
+src/core
+src/generation
